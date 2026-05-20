@@ -9,13 +9,17 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: windows-2025
     
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
       with:
         submodules: recursive
+    
+    - name: Install .NET Framework 4.6.1 Targeting Pack
+      run: |
+        choco install netfx-4.6.1-devpack -y --ignore-checksums
     
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
